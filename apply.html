@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Apply — SheCodes</title>
+
+  <!-- only project stylesheet and Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script defer src="./js/script.js"></script>
+</head>
+<body>
+  <!-- top-left logo -->
+  <header class="site-header">
+    <a class="brand" href="./index.html">
+      <img src="./asset/logo.png" alt="SheCodes logo" class="shecodes-logo">
+    </a>
+  </header>
+
+  <main class="apply-page">
+    <section class="apply-wrapper">
+      <div class="form-card">
+        <h1 class="form-title">Apply to SheCodes</h1>
+        <p class="form-sub">Join mentorship and cohort programs. Fill the form below.</p>
+
+        <!-- single form (kept only one) -->
+        <form id="applyForm" class="apply-form" novalidate>
+          <div class="fields-grid">
+            <label class="field">
+              <input placeholder=" " type="text" id="fullName" name="fullName" required aria-required="true">
+              <span class="label-text">Full name</span>
+              <small class="hint">As you want it on your certificate</small>
+            </label>
+
+            <label class="field">
+              <input placeholder=" " type="email" id="email" name="email" required aria-required="true">
+              <span class="label-text">Email</span>
+              <small class="hint">We will contact you here</small>
+            </label>
+
+            <label class="field">
+              <input placeholder=" " type="text" id="location" name="location">
+              <span class="label-text">Location</span>
+              <small class="hint">City, Country</small>
+            </label>
+
+            <!-- fixed select so label does not overlap/hide options -->
+            <label class="field">
+              <select id="program" name="program" required aria-required="true" aria-label="Program applying for">
+                <option value="" disabled selected>Select program</option>
+                <option value="finance">Finance</option>
+                <option value="math_cs">Mathematics &amp; CS</option>
+                <option value="data_science">Data Science</option>
+                <option value="fullstack">Fullstack</option>
+              </select>
+              <span class="label-text">Program applying for</span>
+            </label>
+
+            <label class="field textarea-field">
+              <textarea placeholder=" " id="why" name="why" rows="5" maxlength="600"></textarea>
+              <span class="label-text">Why you want to join (200-600 chars)</span>
+              <small class="hint remaining"><span id="remaining">600</span> chars left</small>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">Submit Application</button>
+            <button type="button" id="demoBtn" class="ghost-btn">Preview</button>
+            <div id="formStatus" class="form-status" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- success panel (styled/controlled by css/script.js) -->
+  <div id="applySuccess" class="success-panel" aria-hidden="true">
+    <div class="success-card">
+      <h3>Application received</h3>
+      <p>Thank you — we will reach out soon.</p>
+      <button id="successClose" class="primary-btn">Close</button>
+    </div>
+  </div>
+</body>
+</html>

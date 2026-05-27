@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Courses | SheCodes</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    /* small local rules for the majors UI */
+    .majors-wrap { margin-top: 1.25rem; }
+    .majors-nav { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+    .majors-nav button{
+      background:transparent; border:1px solid rgba(255,255,255,0.04); color:inherit;
+      padding:8px 14px; border-radius:10px; cursor:pointer; font-weight:700;
+      transition: transform .16s, box-shadow .16s, background .16s;
+    }
+    .majors-nav button.active{
+      background: linear-gradient(90deg,var(--neon-cyan, #00f0ff), var(--neon-magenta, #ff39b5));
+      color:#041018;
+      box-shadow: 0 12px 36px rgba(0,240,255,0.06);
+      transform: translateY(-2px);
+    }
+
+    .major-panel { display:none; opacity:0; transform: translateY(6px); transition: all .36s ease; }
+    .major-panel.active { display:block; opacity:1; transform: translateY(0); }
+
+    /* ensure grid uses course card sizing rules from style.css */
+    .features.grid { margin-top: 0; }
+
+    /* small responsive tweak for nav on small widths */
+    @media (max-width:520px){
+      .majors-nav { gap:8px; }
+      .majors-nav button { padding:8px 10px; font-size:.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header> <!-- SAME HEADER AS HOME --> </header>
+
+<section class="courses-section">
+  <div class="container">
+    <h1>Academic Program</h1>
+    <p>SheCodes offers a rigorous two-year curriculum integrating computer science, mathematics, and finance.</p>
+
+    <div class="majors-wrap">
+      <nav class="majors-nav" role="tablist" aria-label="Majors">
+        <button role="tab" aria-selected="true" aria-controls="major-cs" data-major="cs" class="active">Computer Science</button>
+        <button role="tab" aria-selected="false" aria-controls="major-math" data-major="math">Mathematics</button>
+        <button role="tab" aria-selected="false" aria-controls="major-fin" data-major="finance">Finance</button>
+      </nav>
+
+      <!-- Panels: six cards per major -->
+      <div id="major-cs" class="major-panel active" data-major="cs" role="tabpanel" aria-labelledby="">
+        <div class="features grid">
+          <div class="card"><h3>Foundations of Computer Systems</h3></div>
+          <div class="card"><h3>Programming &amp; Algorithmic Thinking</h3></div>
+          <div class="card"><h3>Data Structures &amp; Algorithms</h3></div>
+          <div class="card"><h3>Software Development &amp; Data Systems</h3></div>
+          <div class="card"><h3>Software Engineering &amp; Capstone</h3></div>
+          <div class="card"><h3>Discrete Mathematics</h3></div>
+        </div>
+      </div>
+
+      <div id="major-math" class="major-panel" data-major="math" role="tabpanel" aria-hidden="true">
+        <div class="features grid">
+          <div class="card"><h3>Discrete Mathematics</h3></div>
+          <div class="card"><h3>Linear Algebra</h3></div>
+          <div class="card"><h3>Probability Theory</h3></div>
+          <div class="card"><h3>Statistics</h3></div>
+          <div class="card"><h3>Applied Calculus</h3></div>
+          <div class="card"><h3>Optimization &amp; Mathematical Modeling</h3></div>
+        </div>
+      </div>
+
+      <div id="major-fin" class="major-panel" data-major="finance" role="tabpanel" aria-hidden="true">
+        <div class="features grid">
+          <div class="card"><h3>Financial Literacy &amp; Personal Finance</h3></div>
+          <div class="card"><h3>Accounting Fundamentals</h3></div>
+          <div class="card"><h3>Corporate Finance</h3></div>
+          <div class="card"><h3>Financial Modeling &amp; Excel</h3></div>
+          <div class="card"><h3>Banking &amp; Financial Systems</h3></div>
+          <div class="card"><h3>Entrepreneurial &amp; Startup Finance</h3></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© SheCodes College</footer>
+
+<script>
+  // simple tab behavior — switch major panels, update active state + aria
+  (function(){
+    const buttons = document.querySelectorAll('.majors-nav button');
+    const panels = document.querySelectorAll('.major-panel');
+
+    function activateMajor(major){
+      buttons.forEach(btn=>{
+        const is = btn.dataset.major === major;
+        btn.classList.toggle('active', is);
+        btn.setAttribute('aria-selected', is ? 'true' : 'false');
+      });
+      panels.forEach(panel=>{
+        const show = panel.dataset.major === major;
+        panel.classList.toggle('active', show);
+        panel.setAttribute('aria-hidden', show ? 'false' : 'true');
+      });
+      // re-trigger pop animations (optional): force reflow then add class
+      document.querySelectorAll('.features.grid .card').forEach((card,i)=>{
+        card.style.animation = 'none';
+        void card.offsetWidth;
+        card.style.animation = `sc-pop-in .48s ease ${Math.min(0.3, i*0.06)}s both`;
+      });
+    }
+
+    buttons.forEach(btn=>{
+      btn.addEventListener('click', ()=> activateMajor(btn.dataset.major));
+      btn.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); activateMajor(btn.dataset.major); }
+      });
+    });
+
+    // set initial active (safety)
+  })();
+</script>
+
+</body>
+</html>
